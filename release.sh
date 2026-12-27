@@ -12,7 +12,7 @@ grep -q '"noa_contactAfterDays":30,' data/config/settings.json || { echo "Set no
 ./build.sh test
 [ -z "$(git status --porcelain)" ] || { echo "Commit your changes first (the build may have updated the jar)." >&2; exit 1; }
 OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
-git archive --format=zip --prefix="Nortia Officer Agency/" -o "$OUT/NortiaOfficerAgency.zip" HEAD
+git archive --format=zip --prefix="NortiaOfficerAgency/" -o "$OUT/NortiaOfficerAgency.zip" HEAD
 awk '/^Version /{n++} n==1 && !/^Version /' changelog.txt > "$OUT/notes.txt"
 git tag "v$VERSION"
 git push origin "v$VERSION"

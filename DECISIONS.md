@@ -67,7 +67,7 @@ Rows marked (pitch) come from the user's pitch of 2026-12-27.
 | E10 | Her way of speaking | Decided | (user, 2026-12-27) A light German touch at the agency, not too masculine: only ja, ah, danke, verstanden and auf Wiedersehen. John speaks plain English |
 | F1 | Sigrid's Combat Chatter voice | Decided | (user, 2026-12-27) A Combat Chatter character for Sigrid, inside this mod, so it is optional like C4. Only she gets it: no random officers, and not offered in the order form. (user, 2026-12-27) Her lines mix German into English |
 | G1 | Icon | Decided | (user, 2026-12-27) The user's emblem, cropped to the ring, as `icon.png` in the mod folder, where TriOS looks for it |
-| G2 | GitHub repo and update checks | Decided | (user, 2026-12-27) A GitHub repo and Version Checker support, which TriOS and LunaLib also read |
+| G2 | GitHub repo and update checks | Decided | (user, 2026-12-27) A GitHub repo and Version Checker support, which TriOS and LunaLib also read. (user, 2026-12-27) The mod folder is named `NortiaOfficerAgency`, like other Starsector mods |
 | G3 | Account and visibility | Decided | (user, 2026-12-27) Public, because update checks can't read a private repo, under kritzerenkrieg |
 | G4 | First release | Decided | (user, 2026-12-27) 0.8.0, with the 30-day wait restored (D1) |
 | G5 | License | Decided | (user, 2026-12-27) None for now |
