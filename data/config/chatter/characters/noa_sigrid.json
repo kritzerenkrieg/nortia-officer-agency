@@ -1,0 +1,85 @@
+{
+	"name": "Sigrid Krieger",
+	"personalities": [],
+	"gender": [
+		"f"
+	],
+	"chance": 0,
+	"talkativeness": 1.2,
+	"categoryTags": [
+		"original"
+	],
+	"lines": {
+		"start": [
+			{"text": "Krieger, auf Position."},
+			{"text": "Stay close. Everyone comes home, verstanden?"},
+			{"text": "Achtung! Prepare for battle."}
+		],
+		"start_boss": [
+			{"text": "Big one. Keep moving, don't let it pick a target."},
+			{"text": "That's a lot of guns. Let's make them miss, ja?"}
+		],
+		"retreat": [
+			{"text": "Pulling out. No shame in it, Captain."},
+			{"text": "Another day, another battle."}
+		],
+		"out_of_missiles": [
+			{"text": "Racks are empty. Guns will do."},
+			{"text": "Missiles gone. Moving in closer."},
+			{"text": "That was the last one."}
+		],
+		"engaged": [
+			{"text": "Angriff!"},
+			{"text": "They see me now. Gut."},
+			{"text": "Eyes on me. Flank them, los!"},
+			{"text": "This one's mine."},
+			{"text": "Too late to run, mein Freund."}
+		],
+		"need_help": [
+			{"text": "I'm surrounded!"},
+			{"text": "Verdammt, too many guns on me!"},
+			{"text": "I need cover, now!"}
+		],
+		"pursuing": [
+			{"text": "They're running. I'm not letting them."},
+			{"text": "Right behind you, Freundchen."},
+			{"text": "Nobody outruns a ghost."}
+		],
+		"running": [
+			{"text": "Falling back to vent."},
+			{"text": "Giving ground."},
+			{"text": "Repositioning."}
+		],
+		"hull_90": [
+			{"text": "Just a scratch. Carry on."},
+			{"text": "Armor's doing its job."}
+		],
+		"hull_50": [
+			{"text": "Hull under heavy damage."},
+			{"text": "I've had worse. I have the scar to prove it."}
+		],
+		"hull_30": [
+			{"text": "Hull's critical. Holding on."},
+			{"text": "Not another bridge. Not again."},
+			{"text": "She's coming apart, Captain."}
+		],
+		"overload": [
+			{"text": "Overload! Shields are down!"},
+			{"text": "Scheiße! Pushed it too far. Brace!"}
+		],
+		"death": [
+			{"text": "Abandon ship! Everyone off!"},
+			{"text": "Get everyone to evacuate!"}
+		],
+		"victory": [
+			{"text": "Everyone still here? Sehr gut."},
+			{"text": "Saubere Arbeit. Drinks are on me."},
+			{"text": "Geschafft. The field is ours."},
+			{"text": "One more story for the new bloods, ja?"}
+		],
+		"victory_boss": [
+			{"text": "Another story for the legend!"},
+			{"text": "Now that was worth leaving the desk for."}
+		]
+	}
+}

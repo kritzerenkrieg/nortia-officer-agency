@@ -1,0 +1,61 @@
+"""Checks the data files against the built jar and the game's own rules.csv."""
+import csv, json, pathlib, re, zipfile
+
+mod = pathlib.Path(__file__).resolve().parent.parent
+game = mod.parent.parent
+info = json.loads((mod / "mod_info.json").read_text())
+classes = set()
+for jar in info["jars"]:
+    classes |= set(zipfile.ZipFile(mod / jar).namelist())
+
+assert info["modPlugin"].replace(".", "/") + ".class" in classes, "mod plugin not found in jar"
+
+def rules(path):
+    with open(path, encoding="utf-8", errors="replace", newline="") as f:
+        return [{k: v.replace("\r\n", "\n") if isinstance(v, str) else v for k, v in r.items()} for r in csv.DictReader(f)]
+
+mine = rules(mod / "data/campaign/rules.csv")
+vanilla = rules(game / "data/campaign/rules.csv")
+assert list(mine[0]) == list(vanilla[0]), "rules.csv columns differ from the game's"
+taken = {r["id"] for r in vanilla}
+for r in mine:
+    assert None not in r and r["id"] not in taken, f"bad row {r['id']}"
+
+settings = (mod / "data/config/settings.json").read_text()
+packages = re.findall(r'"([\w.]+)"', settings.split('"ruleCommandPackages":[')[1].split("]")[0])
+assert any(f"{p.replace('.', '/')}/NOAOpenAgency.class" in classes for p in packages), "rule command not found in jar"
+
+bar = next(r for r in vanilla if r["id"] == "marketOptBar")
+port = next(r for r in mine if r["id"] == "noa_portOption")
+access = {c for c in bar["conditions"].split("\n") if c != "!$market.noBar"}
+assert access | {"$market.id == nortia"} == set(port["conditions"].split("\n")), "access rule differs from the bar's (A2)"
+assert '"nortia"' in (game / "data/campaign/econ/askonia.json").read_text(), "Nortia is missing from Askonia"
+for path in re.findall(r'"(graphics/[^"]+)"', settings):
+    assert (mod / path).is_file(), f"missing image {path}"
+sigrid = (mod / "src/noa/Sigrid.java").read_text()
+assert (game / re.search(r'SAVED_PORTRAIT = "([^"]+)"', sigrid).group(1)).is_file(), "Sigrid's saved portrait is not in the base game"
+assert (game / re.search(r'JOHN_PORTRAIT = "([^"]+)"', sigrid).group(1)).is_file(), "John's portrait is not in the base game"
+people = set(re.findall(r'ID = "([^"]+)"', sigrid))
+ruled = {re.search(r"\$id == (\w+)", r["conditions"]).group(1) for r in mine if r["trigger"] == "OpenCommLink"}
+assert len(people) == 2 and people == ruled, "comm rules don't match the ids of Sigrid and John"
+used = set(re.findall(r"Skills\.([A-Z_]+)", sigrid))
+assert len(used) == 7, "Sigrid should have 7 skills"
+for name in used:
+    spec = (game / f"data/characters/skills/{name.lower()}.skill").read_text()
+    assert '"elite":true' in spec, f"{name} has no elite version"
+voice_id = (mod / "data/config/chatter/characters.csv").read_text().split()[1]
+assert voice_id == re.search(r'\bID = "([^"]+)"', sigrid).group(1), "Sigrid's voice id differs from her person id"
+voice = json.loads((mod / f"data/config/chatter/characters/{voice_id}.json").read_text())
+assert voice["name"] == "Sigrid Krieger", "Combat Chatter matches her by full name"
+assert set(voice["lines"]) == {"start", "start_boss", "retreat", "victory", "victory_boss", "pursuing", "running", "need_help",
+    "out_of_missiles", "engaged", "hull_90", "hull_50", "hull_30", "overload", "death"}, "unknown or missing line types"
+assert all(l["text"] for ls in voice["lines"].values() for l in ls) and all(voice["lines"].values()), "empty voice line"
+version_file = (mod / "data/config/version/version_files.csv").read_text().split("\n")[1]
+version = json.loads((mod / version_file).read_text())
+info = json.loads((mod / "mod_info.json").read_text())
+assert ".".join(str(version["modVersion"][k]) for k in ("major", "minor", "patch")) == info["version"], "mod_info.json and the .version file differ"
+assert version["masterVersionFile"].endswith("/" + version_file), "the online version file has another name"
+wait = int(re.search(r'"noa_contactAfterDays":(\d+)', settings).group(1))
+print("Data checks passed")
+if wait != 30:
+    print(f"REMINDER: the wait is {wait} days for testing; set noa_contactAfterDays to 30 before release (D1)")

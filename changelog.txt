@@ -1,0 +1,6 @@
+Version 0.8.0
+
+- Officers made to order at Nortia: level, portrait, name, personality and skills
+- Sigrid Krieger runs the agency, with her own reputation, story and way into your fleet
+- Combat Chatter voices, including one for Sigrid
+- Mod icon and update checks

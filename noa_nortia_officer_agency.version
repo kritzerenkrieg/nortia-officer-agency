@@ -1,0 +1,12 @@
+{
+	"masterVersionFile":"https://raw.githubusercontent.com/kritzerenkrieg/nortia-officer-agency/main/noa_nortia_officer_agency.version",
+	"modName":"Nortia Officer Agency",
+	"directDownloadURL":"https://github.com/kritzerenkrieg/nortia-officer-agency/releases/latest/download/NortiaOfficerAgency.zip",
+	"changelogURL":"https://raw.githubusercontent.com/kritzerenkrieg/nortia-officer-agency/main/changelog.txt",
+	"modVersion":
+	{
+		"major":0,
+		"minor":8,
+		"patch":0
+	}
+}

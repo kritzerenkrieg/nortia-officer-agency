@@ -1,0 +1,15 @@
+id,trigger,conditions,script,text,options,notes
+noa_portOption,PopulateOptions,"$hasMarket
+$market.id == nortia
+$menuState == main
+$tradeMode != NONE
+!$faction.isNeutralFaction",,,6:noa_visit:Visit the Nortia Officer Agency,Same access rule as the vanilla bar option
+noa_visitSel,DialogOptionSelected,$option == noa_visit,NOAOpenAgency,,,
+noa_commSigrid,OpenCommLink,"$id == noa_sigrid score:1000
+$entity.tradeMode != NONE","ShowPersonVisual
+NOAOpenAgency comms",,,"Sigrid in Nortia's comm directory"
+noa_commSigridRefused,OpenCommLink,$id == noa_sigrid score:1000,ShowPersonVisual,"""Not while the port won't have you, Captain,"" says Sigrid. ""Sort that out first.""",cutCommLink:Cut the comm link,When docking is refused
+noa_commJohn,OpenCommLink,"$id == noa_john score:1000
+$entity.tradeMode != NONE","ShowPersonVisual
+NOAOpenAgency comms",,,Takes over when Sigrid joins the player
+noa_commJohnRefused,OpenCommLink,$id == noa_john score:1000,ShowPersonVisual,"""Not while the port won't have you, Captain,"" says John. ""Sort that out first.""",cutCommLink:Cut the comm link,When docking is refused

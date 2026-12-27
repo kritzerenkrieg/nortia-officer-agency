@@ -1,0 +1,19 @@
+{
+	# Days between paying and the agency making contact (D1). Use 3 for testing.
+	"noa_contactAfterDays":30,
+
+	# Story points needed to convince Sigrid Krieger to join the fleet.
+	"noa_sigridStoryPoints":3,
+
+	"ruleCommandPackages":["noa.rulecmd"],
+
+	# Listed here so the game loads them.
+	"graphics":{
+		"illustrations":{
+			"noa_agency":"graphics/illustrations/noa_agency.jpg",
+		},
+		"noa_portraits":{
+			"sigrid":"graphics/portraits/noa_sigrid.png",
+		},
+	},
+}
