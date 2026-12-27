@@ -68,7 +68,7 @@ public class AgencyDialog implements InteractionDialogPlugin {
 			text.addPara("\"Captain. Tell me what you need and I'll find you the officer,\" says " + speaker()
 				+ ", sliding a datapad across the desk. \"Be as particular as "
 				+ "you like. Particular costs extra. Payment up front, and give me %s to find them.\"",
-				Misc.getHighlightColor(), Timing.days(OpenOrder.contactAfterDays()));
+				Misc.getHighlightColor(), Timing.days(Settings.contactAfterDays()));
 		} else if (OpenOrder.status() == Timing.Status.WAITING) {
 			text.addPara("\"Still looking, Captain. Good people take time" + german(", ja?", ",") + "\" says " + speaker()
 				+ ". \"I'll contact you in about %s.\"", Misc.getHighlightColor(), Timing.days(OpenOrder.daysLeft()));
@@ -122,7 +122,7 @@ public class AgencyDialog implements InteractionDialogPlugin {
 			dialog.getTextPanel().addPara(speaker() + " reads the form back: level " + order.getLevel() + ", name of "
 				+ "%s. \"That comes to %s, in advance. Once I contact you, you have %s to come and sign them on. After that "
 				+ "they're gone, and so is the fee.\"", Misc.getHighlightColor(), order.name.trim(),
-				Misc.getDGSCredits(order.price()), Timing.days(Timing.OFFER_LASTS_DAYS));
+				Misc.getDGSCredits(Settings.price(order)), Timing.days(Settings.offerLastsDays()));
 			if (OfficerBuilder.atOfficerCap()) sayAtCap();
 		}
 		showOptions();
@@ -130,10 +130,10 @@ public class AgencyDialog implements InteractionDialogPlugin {
 
 	private void placeOrder() {
 		if (!OpenOrder.exists() && order != null && order.problem() == null && OfficerBuilder.canAfford(order)) {
-			AddRemoveCommodity.addCreditsLossText(order.price(), dialog.getTextPanel());
+			AddRemoveCommodity.addCreditsLossText(Settings.price(order), dialog.getTextPanel());
 			OpenOrder.place(order, dialog.getTextPanel());
 			dialog.getTextPanel().addPara("\"" + german("Danke", "A pleasure") + ", Captain. You'll hear from me in %s.\"", Misc.getHighlightColor(),
-				Timing.days(OpenOrder.contactAfterDays()));
+				Timing.days(Settings.contactAfterDays()));
 			order = null;
 		}
 		showOptions();
@@ -183,7 +183,7 @@ public class AgencyDialog implements InteractionDialogPlugin {
 		} else if (!OpenOrder.exists()) {
 			options.addOption(order == null ? "Fill in an order form" : "Change the order", Option.FORM);
 			if (order != null) {
-				options.addOption("Pay and place the order (" + Misc.getDGSCredits(order.price()) + ")", Option.ORDER);
+				options.addOption("Pay and place the order (" + Misc.getDGSCredits(Settings.price(order)) + ")", Option.ORDER);
 				String why = order.problem();
 				if (why == null && !OfficerBuilder.canAfford(order)) why = "You don't have enough credits.";
 				if (why != null) {

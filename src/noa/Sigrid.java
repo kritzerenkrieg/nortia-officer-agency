@@ -138,7 +138,7 @@ public class Sigrid {
 	}
 
 	static boolean wantsToLeave() {
-		return hasJoined() && isInPlayerFleet() && independentsAreHostile();
+		return hasJoined() && isInPlayerFleet() && independentsAreHostile() && Settings.sigridDignity();
 	}
 
 	/** Takes her off her ship and out of the fleet, the way the game does when an officer quits. */

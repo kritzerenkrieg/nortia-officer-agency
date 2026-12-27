@@ -31,7 +31,7 @@ public class OfficerBuilder {
 	}
 
 	public static boolean canAfford(Order order) {
-		return Global.getSector().getPlayerFleet().getCargo().getCredits().get() >= order.price();
+		return Global.getSector().getPlayerFleet().getCargo().getCredits().get() >= Settings.price(order);
 	}
 
 	/** The order is already paid for (D3). It is only closed once the officer has joined, so a failure never loses it. */

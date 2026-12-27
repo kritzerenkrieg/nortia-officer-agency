@@ -10,8 +10,6 @@ import java.util.Random;
 public class Order {
 	public static final int MIN_LEVEL = 1;
 	public static final int MAX_LEVEL = 3;
-	public static final int PERSONALITY_FEE = 10000;
-	private static final int[] LEVEL_PRICE = {10000, 25000, 60000};
 
 	private int level = MIN_LEVEL;
 	private final List<String> skills = new ArrayList<>();
@@ -63,12 +61,9 @@ public class Order {
 		return o;
 	}
 
-	public static int levelPrice(int level) {
-		return LEVEL_PRICE[level - MIN_LEVEL];
-	}
-
-	public int price() {
-		return levelPrice(level) + (personality != null ? PERSONALITY_FEE : 0);
+	/** The prices are settings, see Settings.price. */
+	public int price(int levelPrice, int personalityFee) {
+		return levelPrice + (personality != null ? personalityFee : 0);
 	}
 
 	public int getLevel() {

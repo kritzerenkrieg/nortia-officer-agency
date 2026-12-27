@@ -13,10 +13,10 @@ public class OrderTest {
 		for (int l = 1; l <= 3; l++) {
 			Order o = new Order();
 			o.setLevel(l);
-			check(o.price() == prices[l - 1], "price of level " + l);
+			check(o.price(prices[l - 1], 10000) == prices[l - 1], "price of level " + l);
 			for (String p : new String[] {"timid", "cautious", "steady", "aggressive", "reckless"}) {
 				o.personality = p;
-				check(o.price() == prices[l - 1] + 10000, p + " costs 10,000 extra at level " + l);
+				check(o.price(prices[l - 1], 10000) == prices[l - 1] + 10000, p + " costs 10,000 extra at level " + l);
 			}
 		}
 
@@ -38,7 +38,7 @@ public class OrderTest {
 		o.name = "Solo";
 		check(o.splitName()[0].equals("Solo") && o.splitName()[1].isEmpty(), "single name");
 		o.setLevel(3);
-		check(o.problem() == null && o.price() == 60000, "unspent picks are allowed and don't change the price");
+		check(o.problem() == null && o.price(60000, 10000) == 60000, "unspent picks are allowed and don't change the price");
 		check(o.unspecifiedSkillsNote().contains("all three skills"), "the player is told");
 		List<String> pool = List.of("a", "b", "c", "d");
 		for (int seed = 0; seed < 200; seed++) {
@@ -62,26 +62,28 @@ public class OrderTest {
 		o.portrait = "p"; o.setLevel(3); o.toggleSkill("b"); o.toggleSkill("c"); o.female = true; o.personality = "steady";
 		check(Order.fromMap(o.toMap()).toMap().equals(o.toMap()), "saving and loading keeps the whole order");
 		Order r = Order.fromMap(o.toMap());
-		check(r.getSkills().equals(o.getSkills()) && r.price() == 70000 && r.problem() == null, "loaded order is complete");
+		check(r.getSkills().equals(o.getSkills()) && r.price(60000, 10000) == 70000 && r.problem() == null, "loaded order is complete");
 		o.personality = null; o.chatter = null;
 		r = Order.fromMap(o.toMap());
 		check(r.personality == null && r.chatter == null, "unspecified choices stay unspecified");
 		for (Object v : o.toMap().values()) check(v.getClass().getName().startsWith("java.lang."), "plain values only");
 
-		check(Timing.status(0f, 30) == Timing.Status.WAITING, "no instant hire");
-		check(Timing.status(29.9f, 30) == Timing.Status.WAITING, "still waiting just before day 30");
-		check(Timing.status(30f, 30) == Timing.Status.READY, "contact on day 30");
-		check(Timing.status(149.9f, 30) == Timing.Status.READY, "offer lasts 120 days after contact");
-		check(Timing.status(150f, 30) == Timing.Status.EXPIRED, "offer ends on day 150");
-		check(Timing.daysLeft(0f, 30) == 30 && Timing.daysLeft(30f, 30) == 120 && Timing.daysLeft(149.5f, 30) == 1
-			&& Timing.daysLeft(200f, 30) == 0, "days left");
+		check(Timing.status(0f, 30, 120) == Timing.Status.WAITING, "no instant hire");
+		check(Timing.status(29.9f, 30, 120) == Timing.Status.WAITING, "still waiting just before day 30");
+		check(Timing.status(30f, 30, 120) == Timing.Status.READY, "contact on day 30");
+		check(Timing.status(149.9f, 30, 120) == Timing.Status.READY, "offer lasts 120 days after contact");
+		check(Timing.status(150f, 30, 120) == Timing.Status.EXPIRED, "offer ends on day 150");
+		check(Timing.daysLeft(0f, 30, 120) == 30 && Timing.daysLeft(30f, 30, 120) == 120 && Timing.daysLeft(149.5f, 30, 120) == 1
+			&& Timing.daysLeft(200f, 30, 120) == 0, "days left");
 		check(GridMath.indexAt(0, 0, 7, 69) == 0 && GridMath.indexAt(68, 68, 7, 69) == 0, "first portrait");
 		check(GridMath.indexAt(70, 0, 7, 69) == 1 && GridMath.indexAt(0, 70, 7, 69) == 7, "next column, next row");
 		check(GridMath.indexAt(482, 200, 7, 69) == 20, "last portrait of a 7 by 3 page");
 		check(GridMath.indexAt(483, 0, 7, 69) == -1 && GridMath.indexAt(-1, 0, 7, 69) == -1
 			&& GridMath.indexAt(0, -1, 7, 69) == -1, "outside the grid");
-		check(Timing.status(3f, 3) == Timing.Status.READY && Timing.status(122.9f, 3) == Timing.Status.READY
-			&& Timing.status(123f, 3) == Timing.Status.EXPIRED, "a shorter wait keeps the 120 day window");
+		check(Timing.status(3f, 3, 120) == Timing.Status.READY && Timing.status(122.9f, 3, 120) == Timing.Status.READY
+			&& Timing.status(123f, 3, 120) == Timing.Status.EXPIRED, "a shorter wait keeps the 120 day window");
+		check(Timing.status(39.9f, 30, 10) == Timing.Status.READY && Timing.status(40f, 30, 10) == Timing.Status.EXPIRED
+			&& Timing.daysLeft(35f, 30, 10) == 5, "a shorter offer");
 		System.out.println("OrderTest passed");
 	}
 }

@@ -1,0 +1,11 @@
+fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
+noa_timesHeader,Waiting times header,Header,Waiting times,,,,,
+noa_contactAfterDays,Days until contact,Int,30,,How many days after you order the agency contacts you. Also applies to an order you have already placed.,1,365,
+noa_offerLastsDays,Days the offer lasts,Int,120,,"How many days you have to sign the officer on after that. Also applies to an order you have already placed. If you lower it too far, that order can expire.",1,365,
+noa_pricesHeader,Prices header,Header,Prices,,,,,
+noa_priceLevel1,Level 1 officer,Int,10000,,Price in credits.,0,1000000,
+noa_priceLevel2,Level 2 officer,Int,25000,,Price in credits.,0,1000000,
+noa_priceLevel3,Level 3 officer,Int,60000,,Price in credits.,0,1000000,
+noa_personalityFee,Chosen personality,Int,10000,,Extra fee in credits for choosing the officer's personality.,0,1000000,
+noa_sigridHeader,Sigrid header,Header,Sigrid Krieger,,,,,
+noa_sigridDignity,Sigrid's Dignity,Boolean,true,,"If on, Sigrid leaves your fleet on her own when the independents become hostile to you. If off, she stays.",,,

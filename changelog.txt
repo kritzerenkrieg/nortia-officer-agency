@@ -1,3 +1,9 @@
+Version 0.8.1
+
+- LunaLib settings (optional): waiting times, prices, and whether Sigrid may leave on her own
+- New picture of the agency office
+- MIT license
+
 Version 0.8.0
 
 - Officers made to order at Nortia: level, portrait, name, personality and skills

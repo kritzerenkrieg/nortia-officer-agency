@@ -1,21 +1,19 @@
 package noa;
 
-/** The waiting rules (D1, D2), kept free of game state so they can be tested. contactAfter comes from settings.json. */
+/** The waiting rules (D1, D2), kept free of game state so they can be tested. contactAfter and offerLasts are settings, in days. */
 public class Timing {
 	public enum Status { WAITING, READY, EXPIRED }
 
-	public static final int OFFER_LASTS_DAYS = 120;
-
-	public static Status status(float daysSinceOrder, int contactAfter) {
+	public static Status status(float daysSinceOrder, int contactAfter, int offerLasts) {
 		if (daysSinceOrder < contactAfter) return Status.WAITING;
-		if (daysSinceOrder < contactAfter + OFFER_LASTS_DAYS) return Status.READY;
+		if (daysSinceOrder < contactAfter + offerLasts) return Status.READY;
 		return Status.EXPIRED;
 	}
 
 	/** Days until the current stage ends, rounded up so it never shows 0 while time is left. */
-	public static int daysLeft(float daysSinceOrder, int contactAfter) {
+	public static int daysLeft(float daysSinceOrder, int contactAfter, int offerLasts) {
 		int end = contactAfter;
-		if (status(daysSinceOrder, contactAfter) != Status.WAITING) end += OFFER_LASTS_DAYS;
+		if (status(daysSinceOrder, contactAfter, offerLasts) != Status.WAITING) end += offerLasts;
 		return Math.max(0, (int) Math.ceil(end - daysSinceOrder));
 	}
 

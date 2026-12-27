@@ -30,7 +30,7 @@ public class OpenOrder {
 	public static void place(Order order, TextPanelAPI text) {
 		Map<String, Object> data = new HashMap<>(order.toMap());
 		data.put(PLACED, Global.getSector().getClock().getTimestamp());
-		Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(order.price());
+		Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(Settings.price(order));
 		Global.getSector().getPersistentData().put(KEY, data);
 		Global.getSector().getIntelManager().addIntel(new OrderIntel(), false, text);
 	}
@@ -39,20 +39,16 @@ public class OpenOrder {
 		return Order.fromMap(data());
 	}
 
-	public static int contactAfterDays() {
-		return Global.getSettings().getInt("noa_contactAfterDays");
-	}
-
 	private static float daysSinceOrder() {
 		return Global.getSector().getClock().getElapsedDaysSince((Long) data().get(PLACED));
 	}
 
 	public static Timing.Status status() {
-		return Timing.status(daysSinceOrder(), contactAfterDays());
+		return Timing.status(daysSinceOrder(), Settings.contactAfterDays(), Settings.offerLastsDays());
 	}
 
 	public static int daysLeft() {
-		return Timing.daysLeft(daysSinceOrder(), contactAfterDays());
+		return Timing.daysLeft(daysSinceOrder(), Settings.contactAfterDays(), Settings.offerLastsDays());
 	}
 
 	/** Moves the order along: contacts the player when the officer is ready, closes the order when the offer runs out. */

@@ -67,7 +67,7 @@ public class CounterPanel extends BaseCustomUIPanelPlugin implements CustomDialo
 
 		heading("Level", 0, 0);
 		for (int l = Order.MIN_LEVEL; l <= Order.MAX_LEVEL; l++) {
-			checkbox(ui, "level:" + l, "Level " + l + ": " + Misc.getDGSCredits(Order.levelPrice(l)),
+			checkbox(ui, "level:" + l, "Level " + l + ": " + Misc.getDGSCredits(Settings.levelPrice(l)),
 				(l - 1) * 161f, 24, 158, ROW);
 		}
 
@@ -80,7 +80,7 @@ public class CounterPanel extends BaseCustomUIPanelPlugin implements CustomDialo
 		nameField.getPosition().inTL(172, 84);
 		button(ui, "name:random", "Random", 390, 84, 90);
 
-		heading("Aggressiveness (choosing one: +" + Misc.getDGSCredits(Order.PERSONALITY_FEE) + ")", 0, 120);
+		heading("Aggressiveness (choosing one: +" + Misc.getDGSCredits(Settings.personalityFee()) + ")", 0, 120);
 		checkbox(ui, "personality:", "Unspecified", 0, 144, 158, ROW);
 		tooltip(ui, "The agency rolls for you. You learn the result after signing.");
 		for (int i = 0; i < Catalog.PERSONALITIES.length; i++) {
@@ -241,8 +241,8 @@ public class CounterPanel extends BaseCustomUIPanelPlugin implements CustomDialo
 		grid.setSelected(order.portrait);
 		skillsLeft.setText("Skills (" + order.getSkills().size() + " of " + order.getLevel() + " chosen" + (full ? ")" : ", rest random)"));
 		float credits = Global.getSector().getPlayerFleet().getCargo().getCredits().get();
-		priceLabel.setText("Price: " + Misc.getDGSCredits(order.price()) + "     You have: " + Misc.getDGSCredits(credits));
-		priceLabel.setColor(credits >= order.price() ? Misc.getHighlightColor() : Misc.getNegativeHighlightColor());
+		priceLabel.setText("Price: " + Misc.getDGSCredits(Settings.price(order)) + "     You have: " + Misc.getDGSCredits(credits));
+		priceLabel.setColor(credits >= Settings.price(order) ? Misc.getHighlightColor() : Misc.getNegativeHighlightColor());
 	}
 
 	private boolean isChosen(String id) {

@@ -1,6 +1,18 @@
 {
-	# Days between paying and the agency making contact (D1). Use 3 for testing.
+	# With LunaLib enabled, its menu replaces the values from here to noa_sigridDignity. Keep the defaults equal to LunaSettings.csv.
+	# Days between paying and the agency making contact (D1).
 	"noa_contactAfterDays":30,
+	# Days the offer stays open after that.
+	"noa_offerLastsDays":120,
+
+	# Credits per officer level, and the extra fee for choosing a personality.
+	"noa_priceLevel1":10000,
+	"noa_priceLevel2":25000,
+	"noa_priceLevel3":60000,
+	"noa_personalityFee":10000,
+
+	# Sigrid leaves your fleet on her own if the independents become hostile to you.
+	"noa_sigridDignity":true,
 
 	# Story points needed to convince Sigrid Krieger to join the fleet.
 	"noa_sigridStoryPoints":3,

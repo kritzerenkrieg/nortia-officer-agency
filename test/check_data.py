@@ -50,6 +50,18 @@ assert voice["name"] == "Sigrid Krieger", "Combat Chatter matches her by full na
 assert set(voice["lines"]) == {"start", "start_boss", "retreat", "victory", "victory_boss", "pursuing", "running", "need_help",
     "out_of_missiles", "engaged", "hull_90", "hull_50", "hull_30", "overload", "death"}, "unknown or missing line types"
 assert all(l["text"] for ls in voice["lines"].values() for l in ls) and all(voice["lines"].values()), "empty voice line"
+luna = {r["fieldID"]: r for r in rules(mod / "data/config/LunaSettings.csv")}
+for r in luna.values():
+    assert None not in r and None not in r.values(), f"bad LunaLib row {r['fieldID']}"
+    if r["fieldType"] == "Header": continue
+    value = re.search(rf'"{r["fieldID"]}":(\w+)', settings).group(1)
+    assert value == r["defaultValue"], f"{r['fieldID']} has different defaults in settings.json and LunaSettings.csv"
+    if r["fieldType"] == "Int": assert int(r["minValue"]) <= int(value) <= int(r["maxValue"]), f"{r['fieldID']} is out of range"
+used_settings = set(re.findall(r'get(?:Int|Boolean)\("(noa_\w+?)"', (mod / "src/noa/Settings.java").read_text())) - {"noa_priceLevel"}
+assert used_settings | {f"noa_priceLevel{l}" for l in (1, 2, 3)} == {k for k, r in luna.items() if r["fieldType"] != "Header"}, "LunaLib's menu and Settings.java differ"
+assert list(json.loads((mod / "data/config/LunaSettingsConfig.json").read_text())) == [info["id"]] and f'"{info["id"]}"' in (mod / "src/noa/Settings.java").read_text(), "wrong mod id for LunaLib"
+luna_icon = json.loads((mod / "data/config/LunaSettingsConfig.json").read_text())[info["id"]]["iconPath"]
+assert "noa_" in luna_icon and (mod / luna_icon).is_file(), "LunaLib's icon needs a file name no other mod uses"
 version_file = (mod / "data/config/version/version_files.csv").read_text().split("\n")[1]
 version = json.loads((mod / version_file).read_text())
 info = json.loads((mod / "mod_info.json").read_text())

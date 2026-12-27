@@ -23,6 +23,7 @@ Rows never hold secrets or infrastructure details (passwords, tokens, usernames,
 | E | Phase E: Sigrid Krieger |
 | F | Phase F: Sigrid's voice |
 | G | Phase G: Publishing |
+| H | Phase H: LunaLib settings |
 
 Rows marked (pitch) come from the user's pitch of 2026-12-27.
 
@@ -54,7 +55,7 @@ Rows marked (pitch) come from the user's pitch of 2026-12-27.
 | D5 | Where to hire | Decided | Only at Nortia |
 | D6 | How the agency makes contact | Decided | A message plus an intel entry. (user, 2026-12-27) The entry is tracked under "Accepted" from payment until sign-on or expiry |
 | C7 | Skill tooltips | Decided | (user, 2026-12-27) Hovering a skill shows its full description with its icon |
-| C8 | Agency art | Decided | (user, 2026-12-27) The user's own scene and portrait of Sigrid, who runs the agency |
+| C8 | Agency art | Decided | (user, 2026-12-27) The user's own scene and portrait of Sigrid, who runs the agency. (user, 2026-12-28) New version of the scene |
 | E1 | Sigrid Krieger | Decided | (user, 2026-12-27) Runs the agency; can be called from Nortia's comm directory. (user, 2026-12-27) On a call the agent asks the player to come in person: ordering, signing on and convincing Sigrid are only done at the office |
 | E2 | Reputation | Decided | (user, 2026-12-27) Personal: +10 for each officer signed on, -10 for each offer that expires |
 | E3 | Joining the fleet | Decided | (user, 2026-12-27) At 50 and above, story points convince her to join as a level 7 aggressive officer; skills are the agent's choice |
@@ -70,4 +71,7 @@ Rows marked (pitch) come from the user's pitch of 2026-12-27.
 | G2 | GitHub repo and update checks | Decided | (user, 2026-12-27) A GitHub repo and Version Checker support, which TriOS and LunaLib also read. (user, 2026-12-27) The mod folder is named `NortiaOfficerAgency`, like other Starsector mods |
 | G3 | Account and visibility | Decided | (user, 2026-12-27) Public, because update checks can't read a private repo, under kritzerenkrieg |
 | G4 | First release | Decided | (user, 2026-12-27) 0.8.0, with the 30-day wait restored (D1) |
-| G5 | License | Decided | (user, 2026-12-27) None for now |
+| G5 | License | Decided | (user, 2026-12-28) MIT for everything: code, art and story |
+| H1 | LunaLib settings | Decided | (user, 2026-12-28) LunaLib integration in 0.8.1. The first 0.8.1 was withdrawn for it |
+| H2 | Which settings | Decided | (user, 2026-12-28) Waiting times, prices, and "Sigrid's Dignity": whether she leaves on her own when the independents turn hostile (E9), on by default |
+| H3 | LunaLib required or optional | Decided | (user, 2026-12-28) Optional; `data/config/settings.json` is used without it |

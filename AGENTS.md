@@ -62,6 +62,7 @@ Work does not end after the last phase. Each new feature is a new lettered phase
 
 - Java 17, package `noa`. Prefix rule ids, option ids and memory keys with `noa_` / `$noa_`.
 - Only `noa.ChatterBridge` and `noa.ChatterAccess` may mention Combat Chatter classes (C5).
+- Only `noa.Settings` and `noa.LunaAccess` may read player settings or mention LunaLib classes (H3).
 - Never store a mod class in the save, so the mod can be removed safely.
 - Before writing code, read `../../modkit/notes/PITFALLS.md` and `../../modkit/notes/RECIPES.md`, and add to them when the game surprises you. UI is not done until a screenshot shows it.
 - API reference: `../../modkit/api/`. The game's `data/` is the format reference.

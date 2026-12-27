@@ -4,7 +4,7 @@ Planned work, in order. `DECISIONS.md` overrules this file wherever they disagre
 
 ```mermaid
 flowchart LR
-    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> R["Cycle<br/>Feature and maintenance"]
+    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> H["Phase H<br/>LunaLib settings"] --> R["Cycle<br/>Feature and maintenance"]
 ```
 
 ## Phase A: Decisions and spikes
@@ -65,6 +65,12 @@ flowchart LR
 - [ ] GitHub repo and version files (G2, G3). Done when: TriOS checks the mod without an error
 - [ ] First release (G4, G5). Done when: `./release.sh` has run and TriOS can install the zip
 
+## Phase H: LunaLib settings
+
+**Goal:** players can change the mod's values from LunaLib's menu.
+
+- [ ] Settings menu (H1, H2, H3). Done when: checklist item 23 passes in the game
+
 ## In-game checklist
 
 The code for phases B to E is written; the open tasks above are waiting for this check.
@@ -91,6 +97,7 @@ The code for phases B to E is written; the open tasks above are waiting for this
 20. Dismiss Sigrid: she is the agent again at the office and in the comm directory, John is gone, and she can be convinced again
 21. Become hostile to the independents with Sigrid captaining a ship: the popup opens after a quiet moment, never over a battle, dialog or customs scan; she leaves, her ship has no captain, and recruiting is disabled until they are no longer hostile (E9)
 22. With Combat Chatter, Sigrid speaks her own lines in battle, the order form doesn't offer her voice, and the game still starts without Combat Chatter (F1)
+23. LunaLib's menu lists the mod with its icon; changed prices show in the order form, changed days in the intel entry; with Sigrid's Dignity off she stays when the independents are hostile; without LunaLib the game starts and uses the defaults (H1 to H3)
 
 ## Cycle: feature and maintenance
 
