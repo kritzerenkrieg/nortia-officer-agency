@@ -54,7 +54,7 @@ Rows marked (pitch) come from the user's pitch of 2026-12-27.
 | D5 | Where to hire | Decided | Only at Nortia |
 | D6 | How the agency makes contact | Decided | A message plus an intel entry. (user, 2026-12-27) The entry is tracked under "Accepted" from payment until sign-on or expiry |
 | C7 | Skill tooltips | Decided | (user, 2026-12-27) Hovering a skill shows its full description with its icon |
-| C8 | Agency art | Decided | (user, 2026-12-27) The user's own scene and portrait of Sigrid, who runs the agency |
+| C8 | Agency art | Decided | (user, 2026-12-27) The user's own scene and portrait of Sigrid, who runs the agency. (user, 2026-12-28) New version of the scene |
 | E1 | Sigrid Krieger | Decided | (user, 2026-12-27) Runs the agency; can be called from Nortia's comm directory. (user, 2026-12-27) On a call the agent asks the player to come in person: ordering, signing on and convincing Sigrid are only done at the office |
 | E2 | Reputation | Decided | (user, 2026-12-27) Personal: +10 for each officer signed on, -10 for each offer that expires |
 | E3 | Joining the fleet | Decided | (user, 2026-12-27) At 50 and above, story points convince her to join as a level 7 aggressive officer; skills are the agent's choice |
