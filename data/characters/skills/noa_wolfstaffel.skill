@@ -1,0 +1,16 @@
+{
+	"id":"noa_wolfstaffel",
+	"governingAptitude":"combat",
+	"compressHullmods":false,
+	"scope":"CUSTOM",
+	"scopeStr":"frigates and destroyers near her ship, including her own",
+	"effectGroups":[
+		{
+			"requiredSkillLevel":1,
+			"effectBasedOnLevel":false,
+			"effects":[
+				{"type":"SHIP", "script":"noa.skills.Wolfstaffel"},
+			]
+		},
+	],
+}

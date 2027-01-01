@@ -45,7 +45,7 @@ public class AgencyDialog implements InteractionDialogPlugin {
 		if (viaComms) {
 			showAgent();
 			text.addPara(Sigrid.hasJoined()
-				? "John Nortia answers from Sigrid's old desk. The helmet stays on."
+				? "John Nortia answers from Sigrid's old desk."
 				: "Sigrid Krieger answers from her desk at the agency, chin propped on one glove.");
 		} else {
 			dialog.getVisualPanel().saveCurrentVisual();
@@ -54,27 +54,28 @@ public class AgencyDialog implements InteractionDialogPlugin {
 			} else {
 				dialog.getVisualPanel().showImagePortion("illustrations", "noa_agency", 480, 300, 0, 0, 480, 300);
 			}
-			text.addPara("The agency occupies a narrow office two levels above the docks. Service records scroll past "
-				+ "on one wall, too fast to read. Behind the desk sits " + (Sigrid.hasJoined()
-				? "John Nortia, in a sealed vacuum suit, running the place since Sigrid left with you." : "Sigrid Krieger, who runs the place."));
+			text.addPara("You visit the office in the port. As you enter the lobby, a showcase of service records and photos of "
+				+ "fleet officers floods the walls. You enter the room, and inside " + (Sigrid.hasJoined()
+				? "sits John Nortia, running the place since Sigrid left with you." : "awaits Sigrid Krieger, who runs the place."));
 		}
 		if (Sigrid.firstMeetingWithJohn()) {
-			text.addPara("\"Yeah, ever since Sigrid left, I took her place,\" he says, and taps the nameplate on the desk: "
-				+ "John Nortia. \"Don't even ask about my name.\"");
+			text.addPara("\"Yeah, ever since Sigrid left, I took her place. Thanks, I had to work overtime for that,\" he says, and taps "
+				+ "the nameplate on the desk: John Nortia. \"And don't even ask about my name.\"");
+		} else if (Sigrid.firstMeeting()) {
+			text.addPara("\"Sigrid Krieger. I run this agency,\" she says, and looks you over. \"And you must be Captain " + playerName() + ".\"");
 		}
 		if (!OpenOrder.exists() && viaComms) {
 			text.addPara("\"Captain. Looking for an officer?\" says " + speaker() + ".");
 		} else if (!OpenOrder.exists()) {
 			text.addPara("\"Captain. Tell me what you need and I'll find you the officer,\" says " + speaker()
-				+ ", sliding a datapad across the desk. \"Be as particular as "
-				+ "you like. Particular costs extra. Payment up front, and give me %s to find them.\"",
+				+ ", sliding a datapad across the desk. \"Payment up front, and give me %s to find them.\"",
 				Misc.getHighlightColor(), Timing.days(Settings.contactAfterDays()));
 		} else if (OpenOrder.status() == Timing.Status.WAITING) {
 			text.addPara("\"Still looking, Captain. Good people take time" + german(", ja?", ",") + "\" says " + speaker()
 				+ ". \"I'll contact you in about %s.\"", Misc.getHighlightColor(), Timing.days(OpenOrder.daysLeft()));
 		} else {
 			Order ready = OpenOrder.get();
-			text.addPara("\"" + german("Ah, ", "") + "Captain. %s is ready to ship out,\" says " + speaker() + ". \"The offer stands for another %s.\"",
+			text.addPara("\"" + german("Ah, Captain " + playerName().replace("%", "%%"), "Captain") + ". %s is ready to ship out,\" says " + speaker() + ". \"The offer stands for another %s.\"",
 				Misc.getHighlightColor(), ready.name.trim(), Timing.days(OpenOrder.daysLeft()));
 			if (OfficerBuilder.atOfficerCap()) sayAtCap();
 		}
@@ -151,14 +152,14 @@ public class AgencyDialog implements InteractionDialogPlugin {
 			officer = OfficerBuilder.hire(ready);
 		} catch (RuntimeException e) {
 			Global.getLogger(AgencyDialog.class).error("Hiring failed", e);
-			text.addPara("\"The records office rejected the file,\" " + speaker() + " says, frowning. \"Your order stays open.\" "
+			text.addPara("\"The records office rejected the file,\" " + speaker() + " says. \"Your order stays open.\" "
 				+ "(Nortia Officer Agency error: see starsector.log.)", Misc.getNegativeHighlightColor());
 			showOptions();
 			return;
 		}
 		AddRemoveCommodity.addOfficerGainText(officer, text);
 		if (ready.personality == null) {
-			text.addPara("\"You left temperament open, so here's what you get: %s.\"", Misc.getHighlightColor(),
+			text.addPara("\"You left the personality open, so here's what you get: %s.\"", Misc.getHighlightColor(),
 				Misc.lcFirst(officer.getPersonalityAPI().getDisplayName()));
 		}
 		text.addSkillPanel(officer, false);
@@ -171,8 +172,7 @@ public class AgencyDialog implements InteractionDialogPlugin {
 	}
 
 	private void sayAtCap() {
-		dialog.getTextPanel().addPara("\"Your fleet has all the officers it can take. You'll need a free berth before you "
-			+ "can sign anyone on.\"");
+		dialog.getTextPanel().addPara("\"Your fleet has all the officers it can take, Captain. Return when you have space for one.\"");
 	}
 
 	private void showOptions() {
@@ -208,6 +208,10 @@ public class AgencyDialog implements InteractionDialogPlugin {
 
 	private static String speaker() {
 		return Sigrid.agent().getName().getFirst();
+	}
+
+	private static String playerName() {
+		return Global.getSector().getPlayerPerson().getNameString();
 	}
 
 	/** Sigrid's light German touch (E10); John speaks plain English. */
@@ -269,10 +273,10 @@ public class AgencyDialog implements InteractionDialogPlugin {
 		if (Sigrid.canBeConvinced() && !Sigrid.independentsAreHostile() && !OfficerBuilder.atOfficerCap()) {
 			try {
 				PersonAPI officer = Sigrid.join();
-				text.addPara("You tell her there's a bridge waiting, and a crew that doesn't sell out its own.");
-				text.addPara("Sigrid is quiet for a while. \"I've spent years finding captains the right people,\" she says. "
-					+ "\"It took me this long to find the right captain.\" She stands, straightens her coat, and for a moment "
-					+ "you see the Ghost of Askonia.");
+				text.addPara("You offer her a place in the fleet. You tell her there's a bridge waiting, and a crew ready to fight under any conditions.");
+				text.addPara("Sigrid is quiet for a while. \"I've spent years gathering good officers,\" she says. "
+					+ "\"It took me this long to find one good fleet.\" She stands, straightens her coat, and for a moment "
+					+ "you see the Wolf of Askonia. \"Sehr gerne, Captain.\" She shakes your hand, firmly.");
 				AddRemoveCommodity.addOfficerGainText(officer, text);
 				text.addSkillPanel(officer, false);
 				OptionPanelAPI options = dialog.getOptionPanel();

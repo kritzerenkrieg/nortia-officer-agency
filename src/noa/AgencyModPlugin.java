@@ -4,6 +4,8 @@ import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 
+import noa.skills.HiddenLosses;
+
 public class AgencyModPlugin extends BaseModPlugin {
 	@Override
 	public void onGameLoad(boolean newGame) {
@@ -12,6 +14,8 @@ public class AgencyModPlugin extends BaseModPlugin {
 		Sigrid.update();
 		DepartureDialog.reset();
 		Global.getSector().addTransientScript(new OrderWatch()); // transient: not saved
+		HiddenLosses.clear();
+		Global.getSector().getListenerManager().addListener(new HiddenLosses(), true);
 	}
 
 	@Override
@@ -48,6 +52,7 @@ public class AgencyModPlugin extends BaseModPlugin {
 			sinceCheck += amount;
 			if (sinceCheck < 1f) return;
 			sinceCheck = 0f;
+			HiddenLosses.clear();
 			Sigrid.update();
 			OpenOrder.update();
 			DepartureDialog.check();

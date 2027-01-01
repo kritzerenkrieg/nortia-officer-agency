@@ -2,10 +2,16 @@ package noa;
 
 import java.util.List;
 
+import noa.skills.PackMath;
+
 /** Run by build.sh test. No game or test library needed. */
 public class OrderTest {
 	private static void check(boolean ok, String what) {
 		if (!ok) throw new AssertionError(what);
+	}
+
+	private static boolean near(float a, float b) {
+		return Math.abs(a - b) < 0.0001f;
 	}
 
 	public static void main(String[] args) {
@@ -67,6 +73,23 @@ public class OrderTest {
 		r = Order.fromMap(o.toMap());
 		check(r.personality == null && r.chatter == null, "unspecified choices stay unspecified");
 		for (Object v : o.toMap().values()) check(v.getClass().getName().startsWith("java.lang."), "plain values only");
+
+		check(PackMath.pack(1200f) && !PackMath.pack(1201f), "Wolfstaffel within 1200");
+		check(PackMath.alone(1501f) && !PackMath.alone(1500f) && !PackMath.alone(1300f), "Vernichterin beyond 1500, neither in between");
+		check(PackMath.alone(Float.MAX_VALUE), "no friends at all counts as alone");
+		check(near(PackMath.peakRate(1f, 0f), 0.75f) && near(PackMath.peakRate(0f, 1f), 1.25f) && PackMath.peakRate(0f, 0f) == 1f, "peak time");
+		check(near(PackMath.crBonus(0.7f, 1f), 0.1f) && near(PackMath.crBonus(0.95f, 1f), 0.05f) && PackMath.crBonus(1f, 1f) == 0f, "CR stops at 100%");
+		float cr = 0.7f, bonus = 0f, strength = 0f;
+		for (int frame = 0; frame < 60 * 600; frame++) { // ten minutes of crossing the edge
+			strength = PackMath.fade(strength, frame / 200 % 2 == 0, 1f / 60f);
+			float own = cr - bonus;
+			bonus = PackMath.crBonus(own, strength);
+			cr = own + bonus;
+		}
+		check(Math.abs(cr - bonus - 0.7f) < 0.001f, "crossing the edge doesn't farm CR");
+		check(near(PackMath.fade(1f, false, 2.5f), 0.5f) && PackMath.fade(0.1f, false, 1f) == 0f, "fades over 5 seconds");
+		check(near(PackMath.hiddenLoss(0.7f, 0.5f, 0.1f), 0.1f), "a loss under the bonus is taken after the battle");
+		check(near(PackMath.hiddenLoss(0.7f, 0.65f, 0.1f), 0.05f) && PackMath.hiddenLoss(0.7f, 0.7f, 0.1f) == 0f, "never more than was lost");
 
 		check(Timing.status(0f, 30, 120) == Timing.Status.WAITING, "no instant hire");
 		check(Timing.status(29.9f, 30, 120) == Timing.Status.WAITING, "still waiting just before day 30");

@@ -12,59 +12,58 @@
 	"lines": {
 		"start": [
 			{"text": "Krieger, auf Position."},
-			{"text": "Stay close. Everyone comes home, verstanden?"},
+			{"text": "Be prepared for the worst, verstanden?"},
 			{"text": "Achtung! Prepare for battle."}
 		],
 		"start_boss": [
-			{"text": "Big one. Keep moving, don't let it pick a target."},
-			{"text": "That's a lot of guns. Let's make them miss, ja?"}
+			{"text": "High risk target? It doesn't matter! To the enemy, we are simply DEATH!"},
+			{"text": "We have training und discipline. Use it!"}
 		],
 		"retreat": [
-			{"text": "Pulling out. No shame in it, Captain."},
-			{"text": "Another day, another battle."}
+			{"text": "Retreating!"},
+			{"text": "Getting out of here."}
 		],
 		"out_of_missiles": [
-			{"text": "Racks are empty. Guns will do."},
+			{"text": "Out of rockets. Striking closer."},
 			{"text": "Missiles gone. Moving in closer."},
-			{"text": "That was the last one."}
+			{"text": "Missiles depleted. Initiating close engagement."}
 		],
 		"engaged": [
 			{"text": "Angriff!"},
-			{"text": "They see me now. Gut."},
-			{"text": "Eyes on me. Flank them, los!"},
-			{"text": "This one's mine."},
-			{"text": "Too late to run, mein Freund."}
+			{"text": "Vorwärts!"},
+			{"text": "Flank them, los!"},
+			{"text": "This one's mine!"},
+			{"text": "Time to hunt."}
 		],
 		"need_help": [
 			{"text": "I'm surrounded!"},
-			{"text": "Verdammt, too many guns on me!"},
+			{"text": "Too many guns on me!"},
 			{"text": "I need cover, now!"}
 		],
 		"pursuing": [
 			{"text": "They're running. I'm not letting them."},
-			{"text": "Right behind you, Freundchen."},
-			{"text": "Nobody outruns a ghost."}
+			{"text": "You are a poor excuse for an officer."},
+			{"text": "Let's go hunting."}
 		],
 		"running": [
-			{"text": "Falling back to vent."},
-			{"text": "Giving ground."},
+			{"text": "Falling back."},
+			{"text": "Reversing."},
 			{"text": "Repositioning."}
 		],
 		"hull_90": [
-			{"text": "Just a scratch. Carry on."},
-			{"text": "Armor's doing its job."}
+			{"text": "Scheiße, armor penetrated!"},
+			{"text": "Hull is breached!"}
 		],
 		"hull_50": [
-			{"text": "Hull under heavy damage."},
-			{"text": "I've had worse. I have the scar to prove it."}
+			{"text": "Hull under heavy damage!"},
+			{"text": "Achtung! Sustaining heavy damage!"}
 		],
 		"hull_30": [
-			{"text": "Hull's critical. Holding on."},
-			{"text": "Not another bridge. Not again."},
-			{"text": "She's coming apart, Captain."}
+			{"text": "Hull's critical!"},
+			{"text": "Our ship is critical!"}
 		],
 		"overload": [
-			{"text": "Overload! Shields are down!"},
+			{"text": "Overloaded! Shields are down!"},
 			{"text": "Scheiße! Pushed it too far. Brace!"}
 		],
 		"death": [
@@ -72,14 +71,13 @@
 			{"text": "Get everyone to evacuate!"}
 		],
 		"victory": [
-			{"text": "Everyone still here? Sehr gut."},
-			{"text": "Saubere Arbeit. Drinks are on me."},
-			{"text": "Geschafft. The field is ours."},
-			{"text": "One more story for the new bloods, ja?"}
+			{"text": "The enemy is destroyed."},
+			{"text": "Another victory."},
+			{"text": "Geschafft. The field is ours."}
 		],
 		"victory_boss": [
-			{"text": "Another story for the legend!"},
-			{"text": "Now that was worth leaving the desk for."}
+			{"text": "Another victory against all odds!"},
+			{"text": "Now that was worth fighting for."}
 		]
 	}
 }

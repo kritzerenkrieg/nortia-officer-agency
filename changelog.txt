@@ -1,3 +1,10 @@
+Version 0.9.0
+
+- Sigrid has two skills of her own: Wolfstaffel, for fighting next to other ships, and Die Vernichterin, for fighting alone. They replace Impact Mitigation and Field Modulation, also in existing saves
+- Rewritten dialogue, story and battle lines
+- Fixed a line of stray pixels along the top of portraits in the order form
+- Fixed skill tooltips in the order form: dimmed text, misplaced notes and large gaps
+
 Version 0.8.1
 
 - LunaLib settings (optional): waiting times, prices, and whether Sigrid may leave on her own

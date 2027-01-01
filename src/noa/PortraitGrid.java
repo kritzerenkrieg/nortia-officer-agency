@@ -41,7 +41,9 @@ class PortraitGrid extends BaseCustomUIPanelPlugin {
 		sprites.clear();
 		for (String id : page) {
 			ids.add(id);
-			sprites.add(Global.getSettings().getSprite(id));
+			SpriteAPI s = Global.getSettings().getSprite(id);
+			s.setTexClamp(true); // or scaling blends the bottom row of pixels into the top edge
+			sprites.add(s);
 		}
 		hovered = -1;
 	}

@@ -2,7 +2,7 @@
   "id":"noa_nortia_officer_agency",
   "name":"Nortia Officer Agency",
   "author":"kuritzu",
-  "version":"0.8.1",
+  "version":"0.9.0",
   "description":"A walk-in hiring office on Nortia (Askonia) where officers are made to order: level, portrait, name, personality and skills. Your officer is ready after 30 days. Supports Combat Chatter if it is enabled.",
   "gameVersion":"0.98.5a-RC10",
   "modPlugin":"noa.AgencyModPlugin",

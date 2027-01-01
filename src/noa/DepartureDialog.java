@@ -60,7 +60,7 @@ public class DepartureDialog implements InteractionDialogPlugin {
 		PersonAPI sigrid = Sigrid.get();
 		TextPanelAPI text = dialog.getTextPanel();
 		dialog.getVisualPanel().showPersonInfo(sigrid, true, true);
-		text.addPara("Sigrid Krieger is waiting in front of a shuttle with a packed bag.");
+		text.addPara("Sigrid Krieger is waiting for you in front of a shuttle.");
 		text.addPara("\"The independents took me in, Captain. I won't fight them. I'm going back to Nortia. Make peace with them, "
 			+ "and we'll talk. Auf Wiedersehen.\"");
 		Sigrid.leaveFleet();

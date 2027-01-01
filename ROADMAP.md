@@ -4,7 +4,7 @@ Planned work, in order. `DECISIONS.md` overrules this file wherever they disagre
 
 ```mermaid
 flowchart LR
-    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> H["Phase H<br/>LunaLib settings"] --> R["Cycle<br/>Feature and maintenance"]
+    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> H["Phase H<br/>LunaLib settings"] --> I["Phase I<br/>Unique skills"] --> R["Cycle<br/>Feature and maintenance"]
 ```
 
 ## Phase A: Decisions and spikes
@@ -71,6 +71,16 @@ flowchart LR
 
 - [ ] Settings menu (H1, H2, H3). Done when: checklist item 23 passes in the game
 
+## Phase I: Sigrid's unique skills
+
+**Goal:** Sigrid leads a pack of small ships, or hunts alone.
+
+- [x] Settle the open rows (I5, I6, I7). Done when: each one is Decided
+- [x] Spike: raise and lower CR in battle without farming it or carrying it over (I1), and load a save without the mod (I5). Done when: the results are recorded in the rows
+- [x] Both skills and their switching (I1, I2, I3, I7). Done when: `./build.sh test` passes and checklist item 24 passes in the game
+- [x] Her new skill set, also in older saves, and kept out of the order form (I4, E4). Done when: checklist item 25 passes in the game
+- [x] Update `ARCHITECTURE.md` (I codes). Done when: it matches the code
+
 ## In-game checklist
 
 The code for phases B to E is written; the open tasks above are waiting for this check.
@@ -98,6 +108,8 @@ The code for phases B to E is written; the open tasks above are waiting for this
 21. Become hostile to the independents with Sigrid captaining a ship: the popup opens after a quiet moment, never over a battle, dialog or customs scan; she leaves, her ship has no captain, and recruiting is disabled until they are no longer hostile (E9)
 22. With Combat Chatter, Sigrid speaks her own lines in battle, the order form doesn't offer her voice, and the game still starts without Combat Chatter (F1)
 23. LunaLib's menu lists the mod with its icon; changed prices show in the order form, changed days in the intel entry; with Sigrid's Dignity off she stays when the independents are hostile; without LunaLib the game starts and uses the defaults (H1 to H3)
+24. Near a friendly ship only Wolfstaffel is active, beyond 1500 units only Die Vernichterin, in between neither; crossing the edge doesn't farm CR, and none is carried over after the battle (I1 to I3)
+25. A new Sigrid and one from an older save both have the I1 and I2 skills instead of Impact Mitigation and Field Modulation; the order form and random picks never offer them (I4)
 
 ## Cycle: feature and maintenance
 

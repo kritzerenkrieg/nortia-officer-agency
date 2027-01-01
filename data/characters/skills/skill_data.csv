@@ -1,0 +1,3 @@
+id,name,order,tier,reqPoints,reqPointsPerExtraSkill,description,author,combat officer,admiral,admin,tags,icon,
+noa_wolfstaffel,Wolfstaffel,95,5,0,,"I'm sending out orders that may result in a person's death. And if I'm wrong, I suffer the consequences. If I'm not prepared to make those orders, then I've got no business being a captain.","SDS Oberst Captain, Sigrid Krieger",TRUE,,,npc_only,graphics/icons/skills/noa_wolfstaffel.png,
+noa_vernichterin,Die Vernichterin,96,5,0,,"I have seen our captain locked in, staring at the command control as we were being cornered alone. Our ship barely escaped, but I know of an old quote: it never troubles the wolf how many the sheep may be.",Anonymous crew under SDS Oberst,TRUE,,,npc_only,graphics/icons/skills/noa_vernichterin.png,

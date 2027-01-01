@@ -22,6 +22,9 @@ import com.fs.starfarer.api.impl.campaign.ids.Ranks;
 import com.fs.starfarer.api.impl.campaign.ids.Skills;
 import com.fs.starfarer.api.plugins.OfficerLevelupPlugin;
 
+import noa.skills.Vernichterin;
+import noa.skills.Wolfstaffel;
+
 /**
  * Sigrid Krieger, who runs the agency, and John Nortia, who takes over if she joins the player's fleet: the comm
  * directory entry, their opinion of the player, and Sigrid joining. Both are saved as ordinary game people, so the
@@ -31,6 +34,7 @@ public class Sigrid {
 	static final String ID = "noa_sigrid";
 	private static final String PERSON = "noa_sigridPerson";
 	private static final String VOICED = "$noa_voiced";
+	private static final String MET = "$noa_metPlayer";
 	private static final String TALKED = "$noa_talked";
 	private static final String TOLD = "$noa_told_";
 	private static final String JOHN_ID = "noa_john";
@@ -43,8 +47,10 @@ public class Sigrid {
 	private static final float REP_PER_CONTRACT = 0.1f; // 10 points
 	private static final int REP_TO_JOIN = 50;
 	private static final String[] ELITE_SKILLS = { Skills.SYSTEMS_EXPERTISE, Skills.HELMSMANSHIP, Skills.TARGET_ANALYSIS,
-		Skills.COMBAT_ENDURANCE, Skills.IMPACT_MITIGATION };
-	private static final String[] BASIC_SKILLS = { Skills.BALLISTIC_MASTERY, Skills.FIELD_MODULATION };
+		Skills.COMBAT_ENDURANCE };
+	private static final String[] BASIC_SKILLS = { Skills.BALLISTIC_MASTERY };
+	private static final String[] UNIQUE_SKILLS = { Wolfstaffel.ID, Vernichterin.ID };
+	private static final int LEVEL = ELITE_SKILLS.length + BASIC_SKILLS.length + UNIQUE_SKILLS.length;
 
 	private static Map<String, Object> saved() {
 		return Global.getSector().getPersistentData();
@@ -85,6 +91,13 @@ public class Sigrid {
 		if (!hasJoined() || john().getMemoryWithoutUpdate().getBoolean(JOHN_MET)) return false;
 		john().getMemoryWithoutUpdate().set(JOHN_MET, true);
 		return true;
+	}
+
+	/** True only the first time it is asked. In older saves, a player she already knows is not greeted as a stranger. */
+	public static boolean firstMeeting() {
+		if (hasJoined() || get().getMemoryWithoutUpdate().getBoolean(MET)) return false;
+		get().getMemoryWithoutUpdate().set(MET, true);
+		return !OpenOrder.exists() && !hasTalked() && get().getRelToPlayer().getRepInt() == 0;
 	}
 
 	/** Whoever runs the agency now: Sigrid, or John once she has joined the player's fleet. */
@@ -172,11 +185,30 @@ public class Sigrid {
 	}
 
 	public static void beforeSave() {
-		if (saved().containsKey(PERSON)) get().setPortraitSprite(SAVED_PORTRAIT);
+		if (!saved().containsKey(PERSON)) return;
+		get().setPortraitSprite(SAVED_PORTRAIT);
+		useUniqueSkills(false);
 	}
 
 	public static void afterSaveOrLoad() {
-		if (saved().containsKey(PERSON)) get().setPortraitSprite(portrait());
+		if (!saved().containsKey(PERSON)) return;
+		get().setPortraitSprite(portrait());
+		useUniqueSkills(true);
+	}
+
+	/**
+	 * The game can't load a save with a skill it doesn't know, so in the save she has two base game skills instead of
+	 * her unique ones (I5). They are the two she had before 0.9.0, so an older save gets the new skills the same way (I4).
+	 */
+	private static void useUniqueSkills(boolean unique) {
+		MutableCharacterStatsAPI stats = get().getStats();
+		if (stats.getLevel() < LEVEL) return; // she has never joined
+		for (String id : UNIQUE_SKILLS) stats.setSkillLevel(id, unique ? 1 : 0);
+		stats.setSkillLevel(Skills.IMPACT_MITIGATION, unique ? 0 : 2);
+		stats.setSkillLevel(Skills.FIELD_MODULATION, unique ? 0 : 1);
+		// keeps the game from treating her as over the usual limits of level 5 and 1 elite skill
+		get().getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_LEVEL, LEVEL);
+		get().getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_ELITE_SKILLS, ELITE_SKILLS.length + (unique ? 0 : 1));
 	}
 
 	/** Reported in the dialog's text, or as a campaign message when text is null. */
@@ -225,24 +257,21 @@ public class Sigrid {
 		return Global.getSettings().getInt("noa_sigridStoryPoints");
 	}
 
-	/** Level 7 with 5 elite skills, like the best officers found in sleeper pods. */
+	/** Level 7, like the best officers found in sleeper pods, with 4 elite skills and 2 only she has (E4). */
 	public static PersonAPI join() {
 		PersonAPI person = get();
-		int level = ELITE_SKILLS.length + BASIC_SKILLS.length;
 		MutableCharacterStatsAPI stats = person.getStats();
-		if (stats.getLevel() < level) { // if she has served before, she keeps her skills as they were
+		if (stats.getLevel() < LEVEL) { // if she has served before, she keeps her skills as they were
 			OfficerLevelupPlugin plugin = (OfficerLevelupPlugin) Global.getSettings().getPlugin("officerLevelUp");
-			stats.setLevel(level);
-			stats.setXP(plugin.getXPForLevel(level));
+			stats.setLevel(LEVEL);
+			stats.setXP(plugin.getXPForLevel(LEVEL));
 			for (String id : ELITE_SKILLS) stats.setSkillLevel(id, 2);
 			for (String id : BASIC_SKILLS) stats.setSkillLevel(id, 1);
 		}
+		useUniqueSkills(true);
 		person.setRankId(Ranks.SPACE_CAPTAIN);
 		person.setPostId(Ranks.POST_OFFICER);
 		person.setPersonality(Personalities.AGGRESSIVE);
-		// keeps the game from treating her as over the usual limits of level 5 and 1 elite skill
-		person.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_LEVEL, level);
-		person.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_ELITE_SKILLS, ELITE_SKILLS.length);
 		person.getMemoryWithoutUpdate().set(MemFlags.EXCEPTIONAL_SLEEPER_POD_OFFICER, true);
 
 		Global.getSector().getPlayerFleet().getFleetData().addOfficer(person);

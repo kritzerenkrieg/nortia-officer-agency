@@ -38,8 +38,19 @@ assert (game / re.search(r'JOHN_PORTRAIT = "([^"]+)"', sigrid).group(1)).is_file
 people = set(re.findall(r'ID = "([^"]+)"', sigrid))
 ruled = {re.search(r"\$id == (\w+)", r["conditions"]).group(1) for r in mine if r["trigger"] == "OpenCommLink"}
 assert len(people) == 2 and people == ruled, "comm rules don't match the ids of Sigrid and John"
-used = set(re.findall(r"Skills\.([A-Z_]+)", sigrid))
-assert len(used) == 7, "Sigrid should have 7 skills"
+used = set(re.findall(r"\bSkills\.([A-Z_]+)", sigrid))
+assert len(used) == 7, "Sigrid should have 5 base game skills, and 2 that stand in for her own in the save"
+skills = rules(mod / "data/characters/skills/skill_data.csv")
+vanilla_skills = rules(game / "data/characters/skills/skill_data.csv")
+assert list(skills[0]) == list(vanilla_skills[0]), "skill_data.csv columns differ from the game's"
+assert len(skills) == 2 and not {r["id"] for r in skills} & {r["id"] for r in vanilla_skills}, "skill ids"
+for r in skills:
+    assert r["tags"] == "npc_only", f"{r['id']} could be offered to others (I4)"
+    assert (mod / r["icon"]).is_file(), f"missing icon {r['icon']}"
+    spec = (mod / f"data/characters/skills/{r['id']}.skill").read_text()
+    script = re.search(r'"script":"([^"]+)"', spec).group(1)
+    assert f'"id":"{r["id"]}"' in spec and script.replace(".", "/") + ".class" in classes, f"bad skill file for {r['id']}"
+    assert f'ID = "{r["id"]}"' in (mod / f"src/{script.replace('.', '/')}.java").read_text(), f"{r['id']} differs in the code"
 for name in used:
     spec = (game / f"data/characters/skills/{name.lower()}.skill").read_text()
     assert '"elite":true' in spec, f"{name} has no elite version"
