@@ -7,5 +7,6 @@ CLAUDE.md export-ignore
 DECISIONS.md export-ignore
 ROADMAP.md export-ignore
 build.sh export-ignore
+docs export-ignore
 release.sh export-ignore
 test export-ignore
