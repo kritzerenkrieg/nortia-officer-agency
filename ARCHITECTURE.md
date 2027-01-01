@@ -34,11 +34,12 @@ A walk-in office on Nortia where the player buys a made-to-order officer (A1). O
 | Wolfstaffel, Die Vernichterin | Sigrid's two skills: description, and a marker on her ship in battle (I1, I2, I4) |
 | Pack script | One per marked ship and battle: finds friendly ships, fades the effects in and out, adjusts CR and peak time (I1 to I3, I7) |
 | Pack math | The skills' numbers and rules, no game state (I1 to I3) |
+| Sunder (Obst) | The ship is data files (J1, J3, J4, J8); its code places the one wreck in the Opis Debris Cloud (J2, J6, J7, J9) and swaps the hull while saving (J5) |
 | Hidden losses | After a battle, deducts CR loss that the bonus was covering (I1) |
 
 ## E. Data
 
-Person memory under `$noa_` keys (B9), and the open order as plain values in the sector's persistent data under `noa_openOrder` (D4). Sigrid is saved as an ordinary game person under `noa_sigridPerson`, plus `noa_sigridJoined` (E1), and John under `noa_johnPerson` (E7). No mod classes in the save, and no mod skills: while saving, Sigrid has Impact Mitigation and Field Modulation in place of her own two (I5).
+Person memory under `$noa_` keys (B9), and the open order as plain values in the sector's persistent data under `noa_openOrder` (D4). Sigrid is saved as an ordinary game person under `noa_sigridPerson`, plus `noa_sigridJoined` (E1), and John under `noa_johnPerson` (E7). No mod classes in the save, and no mod skills: while saving, Sigrid has Impact Mitigation and Field Modulation in place of her own two (I5). No mod hull either: while saving, every Sunder (Obst) is a Sunder (LG) with the tag `noa_sunder_obst` (J5). `noa_sunderObstPlaced` marks that the wreck was placed (J7).
 
 ## G. Stack
 

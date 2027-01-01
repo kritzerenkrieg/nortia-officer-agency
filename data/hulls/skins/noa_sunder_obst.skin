@@ -1,0 +1,25 @@
+{
+	"baseHullId":"sunder",
+	"skinHullId":"noa_sunder_obst",
+	"hullName":"Sunder (Obst)",
+	"descriptionPrefix":"Retrofitted under a special request, the focusing arrays were replaced with maneuvering thrusters and the weapons replaced with ballistic systems. The \"Oberst\"-type Sunder never went into production, and its sole prototype was lost. Known for its aggressive and fast maneuvers during battle, the Oberst Sunder was the apex predator against the rebels and pirates roaming the Askonia system.",
+	"tags":["no_dealer","no_sell","no_drop","no_bp_drop","codex_unlockable"],
+	"tech":"Lion's Guard",
+	"spriteName":"graphics/ships/noa_sunder_obst.png",
+	"baseValueMult":1,
+	"removeWeaponSlots":[],
+	"removeEngineSlots":[],
+	"removeBuiltInMods":[],
+	"removeBuiltInWeapons":[],
+	"systemId":"maneuveringjets",
+	"ordnancePoints":90,
+	"suppliesToRecover":12,
+	"suppliesPerMonth":12,
+	"builtInMods":["andrada_mods","solar_shielding","hbi"],
+	"builtInWeapons":{},
+	"weaponSlotChanges":{
+		"WS 002":{"type":"HYBRID"},
+		"WS 003":{"type":"BALLISTIC"},
+		"WS 004":{"type":"HYBRID"}
+	}
+}

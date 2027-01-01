@@ -25,6 +25,7 @@ Rows never hold secrets or infrastructure details (passwords, tokens, usernames,
 | G | Phase G: Publishing |
 | H | Phase H: LunaLib settings |
 | I | Phase I: Sigrid's unique skills |
+| J | Phase J: Sunder (Obst) |
 
 Rows marked (pitch) come from the user's pitch of 2026-12-27.
 
@@ -84,3 +85,12 @@ Rows marked (pitch) come from the user's pitch of 2026-12-27.
 | I5 | Removing the mod | Decided | (user, 2026-12-28) Test it first, and find a way around it if it fails. Finding: the game stops loading a save with an unknown skill. So in the save she has Impact Mitigation and Field Modulation in place of I1 and I2, swapped before and after saving like her portrait |
 | I6 | Skill icons | Decided | (user, 2026-12-28) The user's own two images |
 | I7 | Allied fleets | Decided | (user, 2026-12-28) Their ships count as friendly, both for switching the skills and for getting the Wolfstaffel bonus |
+| J1 | Sunder (Obst) | Decided | (user, 2027-01-02) A ballistic version of the Sunder with the user's own sprite: large slot ballistic, both medium slots hybrid, Maneuvering Jets as ship system, Heavy Ballistics Integration built in |
+| J2 | Where to find it | Decided | (user, 2027-01-02) A recoverable ship in the Opis Debris Cloud in Askonia |
+| J3 | Its points | Decided | (user, 2027-01-02) 90 ordnance points like the Sunder (LG), and 12 deployment points: its 11 plus 10%, rounded |
+| J4 | LG hullmods | Decided | (user, 2027-01-02) Keeps Solar Shielding and Special Modifications; no Energy Bolt Coherer |
+| J5 | Removing the mod | Decided | (user, 2027-01-02) Finding: the game stops loading a save with an unknown hull. So in the save every copy is a Sunder (LG), swapped before and after saving like I5. Covers wrecks, all fleets, storage and ships on sale, which is more than first proposed |
+| J6 | Condition | Decided | (user, 2027-01-02) Always recoverable without a story point, with 2 to 3 D-mods and part of its weapons |
+| J7 | Existing saves and number | Decided | (user, 2027-01-02) Also appears in existing saves, one per campaign, never sold or used by factions |
+| J8 | Description | Decided | (user, 2027-01-02) The user's own text: a retrofit made under a special request, never put into production, its only prototype lost. It replaces the agent's draft and doesn't mention Sigrid's battlegroup |
+| J9 | Ship name | Decided | (user, 2027-01-02) The wreck is always named SDS Oberst, also before it is recovered |

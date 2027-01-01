@@ -1,3 +1,7 @@
+Version 0.9.1
+
+- New ship: the Sunder (Obst), a ballistic Sunder with Maneuvering Jets and Heavy Ballistics Integration. There is only one, a wreck in the Opis Debris Cloud in Askonia that can be recovered, also in existing saves
+
 Version 0.9.0
 
 - Sigrid has two skills of her own: Wolfstaffel, for fighting next to other ships, and Die Vernichterin, for fighting alone. They replace Impact Mitigation and Field Modulation, also in existing saves

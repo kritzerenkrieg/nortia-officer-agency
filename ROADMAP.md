@@ -4,7 +4,7 @@ Planned work, in order. `DECISIONS.md` overrules this file wherever they disagre
 
 ```mermaid
 flowchart LR
-    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> H["Phase H<br/>LunaLib settings"] --> I["Phase I<br/>Unique skills"] --> R["Cycle<br/>Feature and maintenance"]
+    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> H["Phase H<br/>LunaLib settings"] --> I["Phase I<br/>Unique skills"] --> J["Phase J<br/>Sunder (Obst)"] --> R["Cycle<br/>Feature and maintenance"]
 ```
 
 ## Phase A: Decisions and spikes
@@ -81,6 +81,15 @@ flowchart LR
 - [x] Her new skill set, also in older saves, and kept out of the order form (I4, E4). Done when: checklist item 25 passes in the game
 - [x] Update `ARCHITECTURE.md` (I codes). Done when: it matches the code
 
+## Phase J: Sunder (Obst)
+
+**Goal:** A ballistic Sunder waits in the debris of Opis.
+
+- [x] Settle the open rows (J3 to J8). Done when: each one is Decided
+- [x] The ship: hull, loadout and description (J1, J3, J4, J8). Done when: `./build.sh test` passes and checklist item 26 passes in the game
+- [ ] The wreck, and swapping the hull while saving (J2, J5 to J7). Done when: checklist items 27 and 28 pass in the game
+- [x] Update `ARCHITECTURE.md` (J codes). Done when: it matches the code
+
 ## In-game checklist
 
 The code for phases B to E is written; the open tasks above are waiting for this check.
@@ -110,6 +119,9 @@ The code for phases B to E is written; the open tasks above are waiting for this
 23. LunaLib's menu lists the mod with its icon; changed prices show in the order form, changed days in the intel entry; with Sigrid's Dignity off she stays when the independents are hostile; without LunaLib the game starts and uses the defaults (H1 to H3)
 24. Near a friendly ship only Wolfstaffel is active, beyond 1500 units only Die Vernichterin, in between neither; crossing the edge doesn't farm CR, and none is carried over after the battle (I1 to I3)
 25. A new Sigrid and one from an older save both have the I1 and I2 skills instead of Impact Mitigation and Field Modulation; the order form and random picks never offer them (I4)
+26. The Sunder (Obst) has its own sprite with engines and weapons in the right places, 90 ordnance points, 12 deployment points, a large ballistic slot, two medium hybrid slots, Maneuvering Jets and the three built-in hullmods; large ballistic weapons cost 10 less (J1, J3, J4)
+27. In a new and an existing save, one wreck named SDS Oberst lies in the Opis Debris Cloud and can be recovered without a story point; after recovery no second one appears (J2, J6, J7, J9)
+28. Save and reload with the ship as a wreck, in the fleet and in storage: sprite, hull, D-mods, weapons and hullmods are unchanged, without Energy Bolt Coherer. Agent check: the save doesn't contain the hull id. A copy of the save loads with the mod off (J5)
 
 ## Cycle: feature and maintenance
 

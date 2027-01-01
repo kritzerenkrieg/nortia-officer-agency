@@ -10,6 +10,8 @@ public class AgencyModPlugin extends BaseModPlugin {
 	@Override
 	public void onGameLoad(boolean newGame) {
 		Sigrid.afterSaveOrLoad();
+		SunderObst.afterSaveOrLoad(true);
+		SunderObst.placeWreck();
 		OpenOrder.restoreIntel();
 		Sigrid.update();
 		DepartureDialog.reset();
@@ -22,17 +24,20 @@ public class AgencyModPlugin extends BaseModPlugin {
 	public void beforeGameSave() {
 		OpenOrder.hideIntel();
 		Sigrid.beforeSave();
+		SunderObst.beforeSave();
 	}
 
 	@Override
 	public void afterGameSave() {
 		Sigrid.afterSaveOrLoad();
+		SunderObst.afterSaveOrLoad(false);
 		OpenOrder.restoreIntel();
 	}
 
 	@Override
 	public void onGameSaveFailed() {
 		Sigrid.afterSaveOrLoad();
+		SunderObst.afterSaveOrLoad(false);
 		OpenOrder.restoreIntel();
 	}
 
