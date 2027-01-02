@@ -107,6 +107,14 @@ public class SunderObst {
 		}
 	}
 
+	/** The first one in the player's fleet, or null. */
+	static FleetMemberAPI inPlayerFleet() {
+		for (FleetMemberAPI member : Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy()) {
+			if (isObst(member.getVariant())) return member;
+		}
+		return null;
+	}
+
 	private static boolean isObst(ShipVariantAPI variant) {
 		return variant != null && variant.getHullSpec() != null && variant.getHullSpec().getHullId().startsWith(HULL);
 	}

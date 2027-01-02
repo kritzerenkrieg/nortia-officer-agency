@@ -15,6 +15,7 @@ public class AgencyModPlugin extends BaseModPlugin {
 		OpenOrder.restoreIntel();
 		Sigrid.update();
 		DepartureDialog.reset();
+		OberstDialog.reset();
 		Global.getSector().addTransientScript(new OrderWatch()); // transient: not saved
 		HiddenLosses.clear();
 		Global.getSector().getListenerManager().addListener(new HiddenLosses(), true);
@@ -61,6 +62,7 @@ public class AgencyModPlugin extends BaseModPlugin {
 			Sigrid.update();
 			OpenOrder.update();
 			DepartureDialog.check();
+			OberstDialog.check();
 		}
 	}
 }

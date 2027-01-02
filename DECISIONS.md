@@ -26,6 +26,7 @@ Rows never hold secrets or infrastructure details (passwords, tokens, usernames,
 | H | Phase H: LunaLib settings |
 | I | Phase I: Sigrid's unique skills |
 | J | Phase J: Sunder (Obst) |
+| K | Phase K: Sigrid asks for the Oberst |
 
 Rows marked (pitch) come from the user's pitch of 2026-12-27.
 
@@ -59,7 +60,7 @@ Rows marked (pitch) come from the user's pitch of 2026-12-27.
 | C7 | Skill tooltips | Decided | (user, 2026-12-27) Hovering a skill shows its full description with its icon |
 | C8 | Agency art | Decided | (user, 2026-12-27) The user's own scene and portrait of Sigrid, who runs the agency. (user, 2026-12-28) New version of the scene |
 | E1 | Sigrid Krieger | Decided | (user, 2026-12-27) Runs the agency; can be called from Nortia's comm directory. (user, 2026-12-27) On a call the agent asks the player to come in person: ordering, signing on and convincing Sigrid are only done at the office |
-| E2 | Reputation | Decided | (user, 2026-12-27) Personal: +10 for each officer signed on, -10 for each offer that expires |
+| E2 | Reputation | Decided | (user, 2026-12-27) Personal: +10 for each officer signed on, -10 for each offer that expires. (user, 2027-01-02) At 50 and above, signing officers on no longer raises Sigrid's; John's has no such limit |
 | E3 | Joining the fleet | Decided | (user, 2026-12-27) At 50 and above, story points convince her to join as a level 7 aggressive officer; skills are the agent's choice |
 | E4 | Her skills | Decided | (agent's choice under E3; user, 2026-12-27: Combat Endurance elite instead of Ballistic Mastery) Elite: Systems Expertise, Helmsmanship, Target Analysis, Combat Endurance, Impact Mitigation. Basic: Ballistic Mastery, Field Modulation. 5 elites matches the best sleeper pod officers. (user, 2026-12-28) Impact Mitigation and Field Modulation are replaced by I1 and I2, which leaves 4 elites; she stays at level 7 |
 | E5 | Story point cost | Decided | (user, 2026-12-27) 3 (`noa_sigridStoryPoints` in `data/config/settings.json`) |
@@ -89,8 +90,15 @@ Rows marked (pitch) come from the user's pitch of 2026-12-27.
 | J2 | Where to find it | Decided | (user, 2027-01-02) A recoverable ship in the Opis Debris Cloud in Askonia |
 | J3 | Its points | Decided | (user, 2027-01-02) 90 ordnance points like the Sunder (LG), and 12 deployment points: its 11 plus 10%, rounded |
 | J4 | LG hullmods | Decided | (user, 2027-01-02) Keeps Solar Shielding and Special Modifications; no Energy Bolt Coherer |
-| J5 | Removing the mod | Decided | (user, 2027-01-02) Finding: the game stops loading a save with an unknown hull. So in the save every copy is a Sunder (LG), swapped before and after saving like I5. Covers wrecks, all fleets, storage and ships on sale, which is more than first proposed |
+| J5 | Removing the mod | Decided | (user, 2027-01-02) Finding: the game stops loading a save with an unknown hull. So in the save every copy is a Sunder (LG), swapped before and after saving like I5. Covers wrecks, all fleets, storage and ships on sale, which is more than first proposed. Finding (2027-01-02): loadouts the player saves for the ship are out of reach of mods and would still stop the save from loading, so the README says to delete them first |
 | J6 | Condition | Decided | (user, 2027-01-02) Always recoverable without a story point, with 2 to 3 D-mods and part of its weapons |
 | J7 | Existing saves and number | Decided | (user, 2027-01-02) Also appears in existing saves, one per campaign, never sold or used by factions |
 | J8 | Description | Decided | (user, 2027-01-02) The user's own text: a retrofit made under a special request, never put into production, its only prototype lost. It replaces the agent's draft and doesn't mention Sigrid's battlegroup |
 | J9 | Ship name | Decided | (user, 2027-01-02) The wreck is always named SDS Oberst, also before it is recovered |
+| K1 | Sigrid asks for the SDS Oberst | Decided | (user, 2027-01-02) When the Sunder (Obst) is added to the fleet, a popup opens in which Sigrid asks to command it |
+| K2 | If she isn't in the fleet yet | Decided | (user, 2027-01-02, not objected to) The popup opens once both she and the ship are in the fleet, whichever comes second, also in existing saves; not if she already commands it. It waits for a quiet moment like E9. If she comes second, the opening line doesn't mention a recovery |
+| K3 | If the ship already has a captain | Decided | (user, 2027-01-02, not objected to) On yes they swap, and the other officer gets her old ship, or none if she had none. While the player flies it, or it is mothballed, she waits to ask |
+| K4 | Answers | Decided | (user, 2027-01-02) Yes or no, asked once per campaign. No costs nothing, and the player can still assign her by hand |
+| K5 | Her history with the ship | Decided | (user, 2027-01-02) She designed it, and thought it was lost with the rest of her battlegroup |
+| K6 | Text | Decided | (user, 2027-01-02) The user's own text, as an incoming comm, with small language fixes |
+| K7 | Reward | Decided | (user, 2027-01-02) Giving her the ship raises her reputation by 20 |

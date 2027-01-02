@@ -45,6 +45,7 @@ public class Sigrid {
 	/** In the save she wears a portrait from the base game, because a missing image could break it. */
 	private static final String SAVED_PORTRAIT = "graphics/portraits/portrait_mercenary01.png";
 	private static final float REP_PER_CONTRACT = 0.1f; // 10 points
+	private static final float REP_FOR_OBERST = 0.2f; // 20 points
 	private static final int REP_TO_JOIN = 50;
 	private static final String[] ELITE_SKILLS = { Skills.SYSTEMS_EXPERTISE, Skills.HELMSMANSHIP, Skills.TARGET_ANALYSIS,
 		Skills.COMBAT_ENDURANCE };
@@ -150,8 +151,13 @@ public class Sigrid {
 		return Global.getSector().getPlayerFaction().isHostileTo(Factions.INDEPENDENT);
 	}
 
+	/** In the player's own fleet, not lent to another one. */
+	static boolean isServing() {
+		return hasJoined() && isInPlayerFleet();
+	}
+
 	static boolean wantsToLeave() {
-		return hasJoined() && isInPlayerFleet() && independentsAreHostile() && Settings.sigridDignity();
+		return isServing() && independentsAreHostile() && Settings.sigridDignity();
 	}
 
 	/** Takes her off her ship and out of the fleet, the way the game does when an officer quits. */
@@ -211,11 +217,22 @@ public class Sigrid {
 		get().getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_ELITE_SKILLS, ELITE_SKILLS.length + (unique ? 0 : 1));
 	}
 
-	/** Reported in the dialog's text, or as a campaign message when text is null. */
+	/** From 50 points on, contracts no longer raise Sigrid's opinion (E2). John's has no such limit. */
 	public static void contractEnded(boolean success, TextPanelAPI text) {
+		if (success && agent() == get() && get().getRelToPlayer().getRepInt() >= REP_TO_JOIN) return;
+		adjustReputation(agent(), success ? REP_PER_CONTRACT : -REP_PER_CONTRACT, text);
+	}
+
+	/** For giving her the Sunder (Obst) (K7). */
+	static void gotOberst(TextPanelAPI text) {
+		adjustReputation(get(), REP_FOR_OBERST, text);
+	}
+
+	/** Reported in the dialog's text, or as a campaign message when text is null. */
+	private static void adjustReputation(PersonAPI person, float delta, TextPanelAPI text) {
 		CustomRepImpact impact = new CustomRepImpact();
-		impact.delta = success ? REP_PER_CONTRACT : -REP_PER_CONTRACT;
-		Global.getSector().adjustPlayerReputation(new RepActionEnvelope(RepActions.CUSTOM, impact, null, text, true), agent());
+		impact.delta = delta;
+		Global.getSector().adjustPlayerReputation(new RepActionEnvelope(RepActions.CUSTOM, impact, null, text, true), person);
 	}
 
 	/** At this point she is willing to talk about her past. */

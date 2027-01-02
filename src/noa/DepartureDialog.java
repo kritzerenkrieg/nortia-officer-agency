@@ -42,7 +42,7 @@ public class DepartureDialog implements InteractionDialogPlugin {
 		quietChecks = 0;
 	}
 
-	private static boolean isQuiet() {
+	static boolean isQuiet() {
 		CampaignUIAPI ui = Global.getSector().getCampaignUI();
 		if (ui.isShowingDialog() || ui.isShowingMenu() || ui.getCurrentCoreTab() != null) return false;
 		if (Global.getSector().isPaused() || Global.getSector().isInFastAdvance()) return false;

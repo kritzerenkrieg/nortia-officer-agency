@@ -28,6 +28,7 @@ A walk-in office on Nortia where the player buys a made-to-order officer (A1). O
 | Order intel | Tracks the order under "Accepted", contact message, days left (D6); taken out while saving |
 | Sigrid | The agent (Sigrid, later John Nortia): comm directory entry, reputation, Sigrid joining the fleet (E1 to E4, E7); she wears a base game portrait in the save |
 | Departure dialog | Popup when the independents turn hostile; waits until nothing else is going on (E9) |
+| Oberst dialog | Sigrid asks once to command the Sunder (Obst), and swaps the captains on yes (K1 to K7) |
 | Officer builder | Create the officer and add to the fleet at sign-on (B6 to B9, D5) |
 | Chatter bridge | The only code touching Combat Chatter (C4, C5); Sigrid's own lines are data files (F1) |
 | Settings | Waiting times, prices and Sigrid's Dignity, from LunaLib or `settings.json` (H1 to H3) |
@@ -39,7 +40,7 @@ A walk-in office on Nortia where the player buys a made-to-order officer (A1). O
 
 ## E. Data
 
-Person memory under `$noa_` keys (B9), and the open order as plain values in the sector's persistent data under `noa_openOrder` (D4). Sigrid is saved as an ordinary game person under `noa_sigridPerson`, plus `noa_sigridJoined` (E1), and John under `noa_johnPerson` (E7). No mod classes in the save, and no mod skills: while saving, Sigrid has Impact Mitigation and Field Modulation in place of her own two (I5). No mod hull either: while saving, every Sunder (Obst) is a Sunder (LG) with the tag `noa_sunder_obst` (J5). `noa_sunderObstPlaced` marks that the wreck was placed (J7).
+Person memory under `$noa_` keys (B9), and the open order as plain values in the sector's persistent data under `noa_openOrder` (D4). Sigrid is saved as an ordinary game person under `noa_sigridPerson`, plus `noa_sigridJoined` (E1), and John under `noa_johnPerson` (E7). No mod classes in the save, and no mod skills: while saving, Sigrid has Impact Mitigation and Field Modulation in place of her own two (I5). No mod hull either: while saving, every Sunder (Obst) is a Sunder (LG) with the tag `noa_sunder_obst` (J5). `noa_sunderObstPlaced` marks that the wreck was placed (J7), and `noa_oberstAnswered` that Sigrid has asked for the ship (K4).
 
 ## G. Stack
 

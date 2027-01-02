@@ -4,7 +4,7 @@ Planned work, in order. `DECISIONS.md` overrules this file wherever they disagre
 
 ```mermaid
 flowchart LR
-    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> H["Phase H<br/>LunaLib settings"] --> I["Phase I<br/>Unique skills"] --> J["Phase J<br/>Sunder (Obst)"] --> R["Cycle<br/>Feature and maintenance"]
+    A["Phase A<br/>Decisions and spikes"] --> B["Phase B<br/>Hiring core"] --> C["Phase C<br/>The counter"] --> D["Phase D<br/>Waiting period"] --> E["Phase E<br/>Sigrid Krieger"] --> F["Phase F<br/>Sigrid's voice"] --> G["Phase G<br/>Publishing"] --> H["Phase H<br/>LunaLib settings"] --> I["Phase I<br/>Unique skills"] --> J["Phase J<br/>Sunder (Obst)"] --> K["Phase K<br/>Sigrid asks for the Oberst"] --> R["Cycle<br/>Feature and maintenance"]
 ```
 
 ## Phase A: Decisions and spikes
@@ -87,8 +87,16 @@ flowchart LR
 
 - [x] Settle the open rows (J3 to J8). Done when: each one is Decided
 - [x] The ship: hull, loadout and description (J1, J3, J4, J8). Done when: `./build.sh test` passes and checklist item 26 passes in the game
-- [ ] The wreck, and swapping the hull while saving (J2, J5 to J7). Done when: checklist items 27 and 28 pass in the game
+- [x] The wreck, and swapping the hull while saving (J2, J5 to J7). Done when: checklist items 27 and 28 pass in the game
 - [x] Update `ARCHITECTURE.md` (J codes). Done when: it matches the code
+
+## Phase K: Sigrid asks for the Oberst
+
+**Goal:** Sigrid asks to command the SDS Oberst.
+
+- [x] Settle the open rows (K2 to K6). Done when: each one is Decided
+- [x] The popup (K1 to K7). Done when: checklist item 29 passes in the game
+- [x] Update `ARCHITECTURE.md` (K codes). Done when: it matches the code
 
 ## In-game checklist
 
@@ -110,7 +118,7 @@ The code for phases B to E is written; the open tasks above are waiting for this
 14. 120 days after contact the offer expires, the entry goes away and nothing is refunded
 15. Agent check: a save made while an offer is ready contains no `noa.` class names (needed for removing the mod safely)
 16. Sigrid is in Nortia's comm directory; calling her gives the order's status and, with or without an open order, asks you to come to the agency in person, without order, sign-on or story point options (E1), and cutting the link returns to the port menu
-17. Signing an officer on raises her relationship by 10; an expired offer lowers it by 10
+17. Signing an officer on raises her relationship by 10; an expired offer lowers it by 10; with Sigrid at 50 or above, signing on no longer raises it (E2)
 18. At 50, asking about her scar opens three questions at the office; the story point option appears only after all three, also if they are asked over several visits (E8); she joins at level 7, aggressive, with the E4 skills, and John Nortia replaces her at the agency and in the comm directory, introducing himself once; recruiting her closes the port menu (E7)
 19. Save and reload before and after she joins: her portrait, reputation and skills are unchanged
 20. Dismiss Sigrid: she is the agent again at the office and in the comm directory, John is gone, and she can be convinced again
@@ -122,6 +130,7 @@ The code for phases B to E is written; the open tasks above are waiting for this
 26. The Sunder (Obst) has its own sprite with engines and weapons in the right places, 90 ordnance points, 12 deployment points, a large ballistic slot, two medium hybrid slots, Maneuvering Jets and the three built-in hullmods; large ballistic weapons cost 10 less (J1, J3, J4)
 27. In a new and an existing save, one wreck named SDS Oberst lies in the Opis Debris Cloud and can be recovered without a story point; after recovery no second one appears (J2, J6, J7, J9)
 28. Save and reload with the ship as a wreck, in the fleet and in storage: sprite, hull, D-mods, weapons and hullmods are unchanged, without Energy Bolt Coherer. Agent check: the save doesn't contain the hull id. A copy of the save loads with the mod off (J5)
+29. With Sigrid in the fleet, recovering the SDS Oberst opens her comm after a quiet moment. "She's yours, Sigrid" makes her its captain, raises her relationship by 20 and gives its former captain her old ship; "I have other plans for her" changes nothing; she doesn't ask again, also after a reload. She waits while the player flies it (K1 to K7)
 
 ## Cycle: feature and maintenance
 

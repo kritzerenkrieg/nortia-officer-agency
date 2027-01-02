@@ -1,3 +1,8 @@
+Version 0.9.2
+
+- Sigrid asks to command the SDS Oberst once both are in your fleet. Giving it to her raises her reputation by 20
+- At 50 reputation or more, signing officers on no longer raises it with Sigrid
+
 Version 0.9.1
 
 - New ship: the Sunder (Obst), a ballistic Sunder with Maneuvering Jets and Heavy Ballistics Integration. There is only one, a wreck in the Opis Debris Cloud in Askonia that can be recovered, also in existing saves

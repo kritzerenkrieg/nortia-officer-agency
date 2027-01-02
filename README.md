@@ -16,6 +16,10 @@ Download the zip from [Releases](https://github.com/kritzerenkrieg/nortia-office
 
 No other mods are required. With Combat Chatter, officers can be given a voice, and Sigrid has her own. With LunaLib, you can change waiting times, prices and more in its settings menu.
 
+## Removing the mod
+
+The mod can be removed from a game in progress. If you have saved your own loadouts for the Sunder (Obst), delete them in the refit screen first, then save.
+
 ## Build
 
 Put this folder in Starsector's `mods` folder, with Combat Chatter and LunaLib installed next to it (needed to compile, not to play).
